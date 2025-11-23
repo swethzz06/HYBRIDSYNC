@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>HYBRIDSYNC - Upload</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">HYBRIDSYNC</div>
+    <nav><a href="{{ url_for('index') }}">Home</a><a href="{{ url_for('about') }}">About</a><a href="{{ url_for('contact') }}">Contact</a><a href="{{ url_for('logout') }}">Logout</a></nav>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h2>Upload Monthly Work Schedule (Excel)</h2>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <ul class="flashes">
+          {% for cat, msg in messages %}
+            <li class="{{ cat }}">{{ msg }}</li>
+          {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+
+      <form action="{{ url_for('upload_page') }}" method="post" enctype="multipart/form-data">
+        <label>Select Excel file</label>
+        <input type="file" name="file" accept=".xls,.xlsx" required>
+        <button type="submit" class="btn" style="margin-top:16px;">Upload</button>
+      </form>
+      <p class="muted" style="margin-top:12px;">Accepted: matrix calendar style (Employee_ID, Employee_Name, day-columns). Weekends will be set to HOLIDAY automatically in predictions.</p>
+    </div>
+  </main>
+</body>
+</html>

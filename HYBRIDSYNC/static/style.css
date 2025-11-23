@@ -1,0 +1,119 @@
+:root {
+  --brown: #6b3f24;
+  --beige: #f3ead7;
+  --card: #fffaf6;
+  --accent: #b78a57;
+  --muted: #7a6a55;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg, var(--beige), #efe6d8);
+  color: #3c2a1f;
+  -webkit-font-smoothing: antialiased;
+}
+
+.navbar {
+  background: var(--brown);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+}
+
+.navbar .brand {
+  font-weight: 700;
+  font-size: 20px;
+  color: white;
+  text-decoration: none;
+}
+
+.navbar nav a {
+  color: white;
+  margin-left: 16px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.container {
+  max-width: 980px;
+  margin: 28px auto;
+  padding: 0 16px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+  border: 1px solid rgba(107,64,36,0.06);
+}
+
+h1, h2 {
+  color: var(--brown);
+  margin: 0 0 12px 0;
+}
+
+.btn {
+  display:inline-block;
+  background: var(--brown);
+  color:white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-outline {
+  display:inline-block;
+  background: transparent;
+  color: var(--brown);
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: 1px solid rgba(107,64,36,0.12);
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+label { display:block; font-weight:600; margin-top:12px; }
+
+input[type="file"], input[type="number"], select, input[type="text"], input[type="password"] {
+  display:block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 8px;
+  border: 1px solid #e6d9c7;
+  background: white;
+}
+
+.table-container table {
+  width:100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.table-container th, .table-container td {
+  border: 1px solid #eee6db;
+  padding: 8px;
+  text-align: left;
+}
+
+.flashes { list-style: none; padding: 0; }
+.flashes li { padding: 8px; margin-bottom: 8px; border-radius: 6px; }
+.flashes li.success { background: rgba(80,160,80,0.12); color: #2e6b2e; }
+.flashes li.error { background: rgba(200,60,60,0.08); color: #8b1f1f; }
+
+footer {
+  margin-top: 24px;
+  padding: 18px;
+  text-align: center;
+  color: var(--muted);
+}

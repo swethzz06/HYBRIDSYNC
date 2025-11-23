@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>HYBRIDSYNC - Predict</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">HYBRIDSYNC</div>
+    <nav><a href="{{ url_for('index') }}">Home</a><a href="{{ url_for('logout') }}">Logout</a></nav>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h2>Choose Target Month</h2>
+      <p>File: <strong>{{ filename }}</strong></p>
+
+      <form action="{{ url_for('predict') }}" method="post">
+        <input type="hidden" name="filename" value="{{ filename }}">
+        <label>Year</label>
+        <input type="number" name="year" min="2024" max="2100" value="2025" required>
+        <label>Month (1-12)</label>
+        <input type="number" name="month" min="1" max="12" value="7" required>
+        <button type="submit" class="btn" style="margin-top:14px;">Predict Schedule</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

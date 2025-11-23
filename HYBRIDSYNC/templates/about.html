@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>HYBRIDSYNC - About</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="navbar"><div class="brand">HYBRIDSYNC</div><nav><a href="{{ url_for('index') }}">Home</a><a href="{{ url_for('upload_page') }}">Upload</a><a href="{{ url_for('contact') }}">Contact</a><a href="{{ url_for('logout') }}">Logout</a></nav></header>
+  <main class="container">
+    <div class="card">
+      <h2>About HYBRIDSYNC</h2>
+      <p>HYBRIDSYNC predicts WFO/WFH schedules for future months using your historical data (matrix input). It trains machine learning models on the uploaded month's data and predicts the next month. Weekends are set to HOLIDAY. Output is provided as Excel (Predictions + Calendar sheet).</p>
+    </div>
+  </main>
+</body>
+</html>
